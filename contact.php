@@ -1,36 +1,13 @@
+
 <?php
 session_start();
- 
+include 'config.php';
+if ($_SERVER["REQUEST_METHOD"] != "POST") {
+    exit("Please submit the form.");
+}
 if (!isset($_SESSION['user_id'])) {
-header("Location: login.php");
-exit();
-}
-?>
-<?php
-echo "Connected successfully!";
-/* Database credentials. Assuming you are running MySQL
-server with default setting (user 'root' with no password) */
-define('DB_SERVER', 'mysql-319dba0d-dishawnsimeon8-083c.a.aivencloud.com');
-define('DB_USERNAME', 'avnadmin');
-define('DB_PASSWORD', 'AVNS_auyFe6HKhpvYdJR2ljl');
-define('DB_NAME', 'demo');
-define('DB_PORT', '15584');
- 
-/* Attempt to connect to MySQL database */
-$link = mysqli_connect(DB_SERVER, DB_USERNAME, DB_PASSWORD, DB_NAME,DB_PORT);
- 
-// Check connection
-if($link === false){
-    die("ERROR: Could not connect. " . mysqli_connect_error());
-}   
-if (!$link) {
-    die("Connection failed: " . mysqli_connect_error());
-}
-
-$conn = new mysqli("localhost", "root", "", "repairshop");
-
-if ($conn->connect_error) {
-    die("Connection failed: " . $conn->connect_error);
+    header("Location: login.php");
+    exit();
 }
 
 $name = $_POST['name'];
@@ -40,11 +17,13 @@ $service = $_POST['service'];
 $message = $_POST['message'];
 
 $sql = "INSERT INTO appointments
-(name,email,phone,service,message)
-VALUES (?,?,?,?,?)";
+(name, email, phone, service, message)
+VALUES (?, ?, ?, ?, ?)";
 
 $stmt = $conn->prepare($sql);
-$stmt->bind_param("sssss",
+
+$stmt->bind_param(
+    "sssss",
     $name,
     $email,
     $phone,
@@ -52,7 +31,7 @@ $stmt->bind_param("sssss",
     $message
 );
 
-if($stmt->execute()){
+if ($stmt->execute()) {
     echo "Appointment booked successfully!";
 } else {
     echo "Error: " . $stmt->error;
@@ -60,7 +39,6 @@ if($stmt->execute()){
 
 $stmt->close();
 $conn->close();
-
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -144,7 +122,7 @@ $conn->close();
 
                 <p>Please complete the form below.</p>
 
-                <form action="https://formspree.io/f/moewqorl" method="POST">
+                <form action="contact.php" method="POST">
 
                     <label for="name">Full Name</label>
 
