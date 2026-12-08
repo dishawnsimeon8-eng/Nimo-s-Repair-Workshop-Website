@@ -3,12 +3,13 @@ document.getElementById("year").textContent = new Date().getFullYear();
 document.getElementById("contactBtn").addEventListener("click", function() {
     alert("Thank you for choosing Nimo's Repair Workshop!");
 });
-const img = document.getElementById("repairImage");
+const repairImage = document.getElementById("repairImage");
 
-img.addEventListener("mouseover", function() {
-    img.style.transform = "scale(1.1)";
+repairImage.addEventListener("mouseover", function() {
+    repairImage.style.transform = "scale(1.1)";
+    repairImage.style.transition = "0.5s";
 });
 
-img.addEventListener("mouseout", function() {
-    img.style.transform = "scale(1)";
+repairImage.addEventListener("mouseout", function() {
+    repairImage.style.transform = "scale(1)";
 });
