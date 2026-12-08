@@ -1,11 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login - Nimo's Repair Workshop</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
 <form action="authenticate.php" method="POST">
+
     <h2>Login</h2>
 
-    <label>Username:</label>
-    <input type="text" name="username" required>
+    <input type="text"
+           name="username"
+           placeholder="Username"
+           required>
 
-    <label>Password:</label>
-    <input type="password" name="password" required>
+    <input type="password"
+           name="password"
+           placeholder="Password"
+           required>
 
     <button type="submit">Login</button>
+
 </form>
+
+</body>
+</html>
