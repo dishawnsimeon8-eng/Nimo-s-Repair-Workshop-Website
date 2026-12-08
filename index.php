@@ -1,6 +1,6 @@
-<?php
+  <?php
 session_start();
- 
+
 if (!isset($_SESSION['user_id'])) {
 header("Location: login.php");
 exit();
@@ -9,6 +9,7 @@ exit();
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -22,10 +23,12 @@ exit();
     <!-- Navigation Menu -->
     <nav id="topmenu">
         <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="about.html">About Us</a></li>
-            <li><a href="services.html">Our Services</a></li>
-            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="index.php">Home</a></li>
+            <li><a href="about.php">About Us</a></li>
+            <li><a href="services.php">Our Services</a></li>
+            <li><a href="contact.php">Contact Us</a></li>
+            <li><a href="logout.php">Logout</a></li>
+
         </ul>
     </nav>
 

@@ -4,8 +4,8 @@ session_start();
 $conn = new mysqli(
     "mysql-319dba0d-dishawnsimeon8-083c.a.aivencloud.com",
     "avnadmin",
-    "YOUR_PASSWORD",
-    "defaultdb",
+    "AVNS_auyFe6HKhpvYdJR2ljl",
+    "demo",
     15584
 );
 
