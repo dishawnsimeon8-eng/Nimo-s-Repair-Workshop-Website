@@ -1,5 +1,5 @@
 <?php
-session_start():
+session_start();
 
 if (!isset($_SESSION['userid'])){
     header("Location: login.php");
@@ -8,15 +8,11 @@ if (!isset($_SESSION['userid'])){
 ?>
 <!DOCTYPE html>
 <html lang="en">
-  
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <link rel="stylesheet" href="style.css">
-
-    <title>Nimo's Repair Workshop | Reliable Repair Services</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+<title>Nimo's Repair Workshop | Reliable Repair Services</title>
 </head>
-
 <body>
 
     <!-- Navigation Menu -->
