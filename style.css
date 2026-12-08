@@ -526,3 +526,14 @@ body {
 .signup-container a:hover {
     text-decoration: underline;
 }
+.register-container button {
+    background: #ff9800;
+}
+
+.register-container button:hover {
+    background: #e68900;
+}
+
+.register-container h2 {
+    color: #ff9800;
+}
