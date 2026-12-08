@@ -8,6 +8,9 @@ body {
     color: #333;
     line-height: 1.6;
 }
+html {
+    scroll-behavior: smooth;
+}
 
 /* Navigation Menu */
 #topmenu {
@@ -428,4 +431,24 @@ footer {
     box-shadow: 0 4px 8px rgba(0,0,0,0.3);
     cursor: pointer;
 }
+#topmenu ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    padding: 0;
+}
 
+#topmenu li {
+    margin: 0 15px;
+}
+
+#topmenu a {
+    text-decoration: none;
+    color: white;
+    background-color: #333333;
+    padding: 12px 20px;
+    border-radius: 5px;
+
+    /* Smooth effect */
+    transition: all 0.3s ease;
+}
