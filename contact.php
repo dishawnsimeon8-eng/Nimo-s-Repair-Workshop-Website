@@ -2,48 +2,53 @@
 <?php
 session_start();
 include 'config.php';
-if ($_SERVER["REQUEST_METHOD"] != "POST") {
-    exit("Please submit the form.");
-}
+
 if (!isset($_SESSION['user_id'])) {
     header("Location: login.php");
     exit();
 }
 
-$name = $_POST['name'];
-$email = $_POST['email'];
-$phone = $_POST['phone'];
-$service = $_POST['service'];
-$message = $_POST['message'];
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
-$sql = "INSERT INTO appointments
-(name, email, phone, service, message)
-VALUES (?, ?, ?, ?, ?)";
+    $name = $_POST['name'];
+    $email = $_POST['email'];
+    $phone = $_POST['phone'];
+    $service = $_POST['service'];
+    $message = $_POST['message'];
 
-$stmt = $conn->prepare($sql);
+    $sql = "INSERT INTO appointments
+    (name, email, phone, service, message)
+    VALUES (?, ?, ?, ?, ?)";
 
-$stmt->bind_param(
-    "sssss",
-    $name,
-    $email,
-    $phone,
-    $service,
-    $message
-);
+    $stmt = $conn->prepare($sql);
 
-if ($stmt->execute()) {
-    echo "Appointment booked successfully!";
-} else {
-    echo "Error: " . $stmt->error;
+    $stmt->bind_param(
+        "sssss",
+        $name,
+        $email,
+        $phone,
+        $service,
+        $message
+    );
+
+    if ($stmt->execute()) {
+        $success = "Appointment booked successfully!";
+    } else {
+        $success = "Error: " . $stmt->error;
+    }
+
+    $stmt->close();
 }
-
-$stmt->close();
-$conn->close();
 ?>
+
 <!DOCTYPE html>
 <html lang="en">
-<form action="contact.php" method="POST"></form>
 <head>
+    <?php
+if (isset($success)) {
+    echo "<p>$success</p>";
+}
+?>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
