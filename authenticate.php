@@ -1,11 +1,12 @@
 <?php
 session_start();
+include 'config.php';
 
 $conn = new mysqli(
     "mysql-319dba0d-dishawnsimeon8-083c.a.aivencloud.com",
     "avnadmin",
     "AVNS_auyFe6HKhpvYdJR2ljl",
-    "demo",
+    "defaultdb",
     15584
 );
 
