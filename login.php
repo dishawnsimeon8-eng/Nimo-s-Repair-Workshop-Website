@@ -16,23 +16,27 @@
         </ul>
     </nav>
 
-<form action="authenticate.php" method="POST">
+<div class="login-container">
 
     <h2>Login</h2>
 
-    <input type="text"
-           name="username"
-           placeholder="Username"
-           required>
+    <form action="authenticate.php" method="POST">
+        <input type="text"
+               name="username"
+               placeholder="Username"
+               required>
 
-    <input type="password"
-           name="password"
-           placeholder="Password"
-           required>
+        <input type="password"
+               name="password"
+               placeholder="Password"
+               required>
 
-    <button type="submit">Login</button>
+        <button type="submit">Login</button>
+    </form>
 
-</form>
+    <p>Don't have an account?</p>
+    <a href="signup.php">Sign Up</a>
 
+</div>
 </body>
 </html>

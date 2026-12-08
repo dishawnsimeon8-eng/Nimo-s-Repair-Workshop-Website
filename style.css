@@ -457,3 +457,72 @@ footer {
     border-radius: 5px;
     transform: translateY(-2px);
 }
+/*Login and Sign Up*/
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 0;
+}
+
+/* Form Container */
+.login-container,
+.signup-container {
+    width: 350px;
+    margin: 80px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+/* Headings */
+.login-container h2,
+.signup-container h2 {
+    color: #0d2d5a;
+    margin-bottom: 20px;
+}
+
+/* Inputs */
+.login-container input,
+.signup-container input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+/* Buttons */
+.login-container button,
+.signup-container button {
+    width: 100%;
+    padding: 12px;
+    background-color: #0d2d5a;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.login-container button:hover,
+.signup-container button:hover {
+    background-color: #ff6600;
+}
+
+/* Links */
+.login-container a,
+.signup-container a {
+    color: #ff6600;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.login-container a:hover,
+.signup-container a:hover {
+    text-decoration: underline;
+}
