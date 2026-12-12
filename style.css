@@ -606,3 +606,96 @@ body {
         font-size: 26px;
     }
 }
+/* LOGIN PAGE FINAL DESIGN */
+
+body {
+    display: block !important;
+    min-height: 100vh;
+    margin: 0;
+    background: #f4f6f9;
+}
+
+/* Navigation */
+#topmenu {
+    width: 100%;
+    padding: 18px 0;
+    background: #142d4e;
+    box-sizing: border-box;
+}
+
+#topmenu ul {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 35px;
+}
+
+/* Login Card */
+.login-container {
+    width: 400px;
+    max-width: calc(100% - 40px);
+    margin: 65px auto;
+    padding: 40px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.10);
+    text-align: center;
+    box-sizing: border-box;
+}
+
+/* Login Heading */
+.login-container h2 {
+    font-size: 30px;
+    color: #142d4e;
+    margin-top: 0;
+    margin-bottom: 25px;
+}
+
+/* Input Fields */
+.login-container input {
+    width: 100%;
+    padding: 14px;
+    margin: 12px 0;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    box-sizing: border-box;
+}
+
+/* Login Button */
+.login-container button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 12px;
+    background: #142d4e;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.login-container button:hover {
+    background: #ff6600;
+}
+
+/* Sign Up Link */
+.login-container a {
+    color: #ff6600;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    #topmenu ul {
+        gap: 15px;
+    }
+
+    .login-container {
+        margin: 40px auto;
+        padding: 30px 25px;
+    }
+}
