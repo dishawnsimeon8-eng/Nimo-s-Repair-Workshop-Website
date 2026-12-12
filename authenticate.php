@@ -37,11 +37,16 @@ if($row = $result->fetch_assoc()){
 } else {
     echo "User not found";
 }
-if(password_verify($password, $row['password'])) {
+if ($row && password_verify($password, $row['password'])) {
 
     $_SESSION['user_id'] = $row['user_id'];
 
     header("Location: index.php");
     exit();
+
+} else {
+
+    echo "Invalid username or password.";
+
 }
 ?>

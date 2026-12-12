@@ -38,5 +38,6 @@
     <a href="signup.php">Sign Up</a>
 
 </div>
+<script src="js/script.js" defer></script>
 </body>
 </html>
