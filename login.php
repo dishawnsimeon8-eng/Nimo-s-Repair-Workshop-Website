@@ -18,31 +18,37 @@
 
 <div class="login-container">
 
-    <h2>Login</h2>
+ <nav id="topmenu">
+    <ul>
+        <li><a href="index.php">Home</a></li>
+        <li><a href="about.php">About Us</a></li>
+        <li><a href="services.php">Our Services</a></li>
+        <li><a href="contact.php">Contact Us</a></li>
+        <li><a href="logout.php">Logout</a></li>
+    </ul>
+</nav>
 
-    <form action="authenticate.php" method="POST">
-       <form id="loginForm" action="authenticate.php" method="POST">
+<div class="login-page">
 
-    <input
-        type="text"
-        id="username"
-        name="username"
-        placeholder="Username"
-        required>
+    <div class="login-container">
 
-    <input
-        type="password"
-        id="password"
-        name="password"
-        placeholder="Password"
-        required>
+        <h2>Login</h2>
 
-    <button type="submit">Login</button>
+        <form method="POST" action="">
+            <input type="text" name="username" placeholder="Username" required>
 
-</form>
+            <input type="password" name="password" placeholder="Password" required>
 
-    <p>Don't have an account?</p>
-    <a href="signup.php">Sign Up</a>
+            <button type="submit">Login</button>
+        </form>
+
+        <p>Don't have an account?</p>
+
+        <a href="signup.php">Sign Up</a>
+
+    </div>
+
+</div>
 
 </div>
 <script src="js/script.js" defer></script>
