@@ -457,132 +457,152 @@ footer {
     border-radius: 5px;
     transform: translateY(-2px);
 }
-/*Login and Sign Up*/
+
+/* LOGIN PAGE */
+
 body {
-    font-family: Arial, sans-serif;
-    background-color: #f4f4f4;
     margin: 0;
     padding: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    color: #333;
+    display: block;
+    min-height: 100vh;
 }
 
-/* Form Container */
-.login-container,
-.signup-container {
-    width: 350px;
-    margin: 80px auto;
-    padding: 30px;
-    background: white;
-    border-radius: 10px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-    text-align: center;
-}
+/* NAVIGATION BAR */
 
-/* Headings */
-.login-container h2,
-.signup-container h2 {
-    color: #0d2d5a;
-    margin-bottom: 20px;
-}
-
-/* Inputs */
-.login-container input,
-.signup-container input {
+#topmenu {
     width: 100%;
-    padding: 12px;
-    margin: 10px 0;
-    border: 1px solid #ccc;
-    border-radius: 5px;
+    background: #142d4e;
+    padding: 18px 0;
     box-sizing: border-box;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.15);
 }
 
-/* Buttons */
-.login-container button,
-.signup-container button {
-    width: 100%;
-    padding: 12px;
-    background-color: #0d2d5a;
+#topmenu ul {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 35px;
+    list-style: none;
+    margin: 0;
+    padding: 0 15px;
+}
+
+#topmenu a {
     color: white;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
+    text-decoration: none;
+    font-weight: bold;
     font-size: 16px;
     transition: 0.3s;
 }
 
-.login-container button:hover,
-.signup-container button:hover {
-    background-color: #ff6600;
+#topmenu a:hover {
+    color: #ff9800;
 }
 
-/* Links */
-.login-container a,
-.signup-container a {
+/* LOGIN CONTAINER */
+
+.login-container {
+    width: 400px;
+    max-width: calc(100% - 40px);
+    margin: 75px auto;
+    padding: 40px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.10);
+    text-align: center;
+    box-sizing: border-box;
+}
+
+/* LOGIN HEADING */
+
+.login-container h2 {
+    color: #142d4e;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+/* LOGIN DESCRIPTION */
+
+.login-container p {
+    color: #666;
+    font-size: 15px;
+    margin-bottom: 25px;
+}
+
+/* INPUT FIELDS */
+
+.login-container input {
+    width: 100%;
+    padding: 14px;
+    margin: 12px 0;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    box-sizing: border-box;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.login-container input:focus {
+    outline: none;
+    border-color: #142d4e;
+    box-shadow: 0 0 5px rgba(20,45,78,0.2);
+}
+
+/* LOGIN BUTTON */
+
+.login-container button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 12px;
+    background: #142d4e;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-container button:hover {
+    background: #ff6600;
+    transform: translateY(-2px);
+}
+
+/* SIGN UP LINK */
+
+.login-container a {
     color: #ff6600;
     text-decoration: none;
     font-weight: bold;
 }
 
-.login-container a:hover,
-.signup-container a:hover {
+.login-container a:hover {
     text-decoration: underline;
 }
-.register-container button {
-    background: #ff9800;
-}
 
-.register-container button:hover {
-    background: #e68900;
-}
+/* MOBILE RESPONSIVENESS */
 
-.register-container h2 {
-    color: #ff9800;
-}
-/* FIX LOGIN PAGE LAYOUT */
-
-
-/* Mobile Layout */
 @media (max-width: 768px) {
+
     #topmenu ul {
-        flex-direction: column;
         gap: 15px;
     }
 
-    .login-container {
-        margin: 40px auto;
+    #topmenu a {
+        font-size: 14px;
     }
-}
-/* FINAL LOGIN PAGE FIX */
 
-body {
-    display: block !important;
-    margin: 0;
-    padding: 0;
-    background-color: #f4f6f9;
-}
+    .login-container {
+        margin: 45px auto;
+        padding: 30px 25px;
+    }
 
-#topmenu {
-    display: block;
-    width: 100%;
-    margin: 0;
-    padding: 15px 0;
-}
-
-#topmenu ul {
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-}
-
-.login-container {
-    display: block;
-    width: 350px;
-    max-width: calc(100% - 60px);
-    margin: 80px auto;
-    box-sizing: border-box;
-}
-
-.login-container #topmenu {
-    display: none;
+    .login-container h2 {
+        font-size: 26px;
+    }
 }
