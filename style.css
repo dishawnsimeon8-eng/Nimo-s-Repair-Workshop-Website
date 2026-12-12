@@ -585,3 +585,144 @@ body {
 .login-container #topmenu {
     display: none;
 }
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* BODY */
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #0f172a, #1e3a5f);
+    min-height: 100vh;
+    color: #333;
+}
+
+/* NAVIGATION BAR */
+#topmenu {
+    background: #111827;
+    padding: 18px 0;
+    width: 100%;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+}
+
+#topmenu ul {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    list-style: none;
+    gap: 30px;
+}
+
+#topmenu ul li a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+#topmenu ul li a:hover {
+    color: #38bdf8;
+}
+
+/* SIGNUP CONTAINER */
+.signup-container {
+    background: white;
+    width: 90%;
+    max-width: 420px;
+    margin: 100px auto;
+    padding: 40px 35px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+/* HEADING */
+.signup-container h2 {
+    color: #1e3a5f;
+    font-size: 28px;
+    margin-bottom: 30px;
+}
+
+/* FORM */
+.signup-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* INPUT FIELDS */
+.signup-container input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.signup-container input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 6px rgba(37,99,235,0.3);
+}
+
+/* SIGNUP BUTTON */
+.signup-container button {
+    background: #2563eb;
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.signup-container button:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+/* ACCOUNT TEXT */
+.signup-container p {
+    margin-top: 25px;
+    color: #555;
+    font-size: 15px;
+}
+
+/* LOGIN LINK */
+.signup-container a {
+    display: inline-block;
+    margin-top: 12px;
+    color: #2563eb;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.signup-container a:hover {
+    color: #1e3a5f;
+    text-decoration: underline;
+}
+
+/* MOBILE RESPONSIVENESS */
+@media (max-width: 600px) {
+    #topmenu ul {
+        gap: 15px;
+    }
+
+    #topmenu ul li a {
+        font-size: 13px;
+    }
+
+    .signup-container {
+        margin: 60px auto;
+        padding: 30px 20px;
+    }
+}
