@@ -28,8 +28,6 @@
     </ul>
 </nav>
 
-<div class="login-page">
-
     <div class="login-container">
 
         <h2>Login</h2>

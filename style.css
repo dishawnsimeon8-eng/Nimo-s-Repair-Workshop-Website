@@ -609,3 +609,38 @@ body {
         margin: 40px auto;
     }
 }
+/* FINAL LOGIN PAGE FIX */
+
+body {
+    display: block !important;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f6f9;
+}
+
+#topmenu {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 15px 0;
+}
+
+#topmenu ul {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.login-container {
+    display: block;
+    width: 350px;
+    max-width: calc(100% - 60px);
+    margin: 80px auto;
+    box-sizing: border-box;
+}
+
+.login-container #topmenu {
+    display: none;
+}
