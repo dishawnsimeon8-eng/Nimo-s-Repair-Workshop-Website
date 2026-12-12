@@ -539,64 +539,6 @@ body {
 }
 /* FIX LOGIN PAGE LAYOUT */
 
-body {
-    margin: 0;
-    padding: 0;
-    font-family: Arial, sans-serif;
-    background-color: #f4f6f9;
-    display: block;
-}
-
-/* Navigation Menu */
-#topmenu {
-    width: 100%;
-    background-color: #142d4e;
-    padding: 15px 0;
-    box-sizing: border-box;
-}
-
-#topmenu ul {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 20px;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-}
-
-/* Center Login Form */
-.login-container {
-    width: 350px;
-    max-width: calc(100% - 60px);
-    margin: 80px auto;
-    padding: 30px;
-    background-color: white;
-    border-radius: 10px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-    text-align: center;
-    box-sizing: border-box;
-}
-
-/* Login Inputs */
-.login-container input {
-    width: 100%;
-    padding: 12px;
-    margin: 10px 0;
-    box-sizing: border-box;
-}
-
-/* Login Button */
-.login-container button {
-    width: 100%;
-    padding: 12px;
-    background-color: #0d2d5a;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-}
 
 /* Mobile Layout */
 @media (max-width: 768px) {
