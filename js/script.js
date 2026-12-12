@@ -15,25 +15,22 @@ repairImage.addEventListener("mouseout", function() {
 });
 document.addEventListener("DOMContentLoaded", () => {
 
-    const form = document.querySelector("form");
-    const username = document.querySelector("input[name='username']");
     const password = document.querySelector("input[name='password']");
 
-    form.addEventListener("submit", (event) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = "Show Password";
 
-        if (username.value.trim().length < 3) {
-            alert("Username must be at least 3 characters long.");
-            event.preventDefault();
-            return;
+    password.parentNode.insertBefore(button, password.nextSibling);
+
+    button.addEventListener("click", () => {
+        if (password.type === "password") {
+            password.type = "text";
+            button.textContent = "Hide Password";
+        } else {
+            password.type = "password";
+            button.textContent = "Show Password";
         }
-
-        if (password.value.length < 6) {
-            alert("Password must be at least 6 characters long.");
-            event.preventDefault();
-            return;
-        }
-
-        alert("Login successful!");
     });
 
 });
