@@ -1,4 +1,62 @@
 
+<?php
+session_start();
+
+require_once 'config.php';
+
+$error = '';
+
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+
+    $username = trim($_POST['username'] ?? '');
+    $password = $_POST['password'] ?? '';
+
+    if ($username === '' || $password === '') {
+
+        $error = "Please enter your username and password.";
+
+    } else {
+
+        $stmt = $conn->prepare(
+            "SELECT id, username, password
+             FROM users
+             WHERE username = ?"
+        );
+
+        $stmt->bind_param("s", $username);
+        $stmt->execute();
+
+        $result = $stmt->get_result();
+
+        if ($result->num_rows === 1) {
+
+            $user = $result->fetch_assoc();
+
+            if (password_verify($password, $user['password'])) {
+
+                session_regenerate_id(true);
+
+                $_SESSION['user_id'] = $user['id'];
+                $_SESSION['username'] = $user['username'];
+
+                $stmt->close();
+
+                header("Location: index.php");
+                exit();
+
+            } else {
+                $error = "Incorrect username or password.";
+            }
+
+        } else {
+            $error = "Incorrect username or password.";
+        }
+
+        $stmt->close();
+    }
+}
+?>
+
 <!DOCTYPE html>
 <html>
 <head>
@@ -14,13 +72,18 @@
         <li><a href="about.php">About Us</a></li>
         <li><a href="services.php">Our Services</a></li>
         <li><a href="contact.php">Contact Us</a></li>
-        <li><a href="logout.php">Logout</a></li>
     </ul>
 </nav>
 
 <div class="login-container">
 
     <h2>Login</h2>
+
+    <?php if ($error !== ''): ?>
+        <p class="error">
+            <?php echo htmlspecialchars($error); ?>
+        </p>
+    <?php endif; ?>
 
     <form id="loginForm" method="POST" action="login.php">
 
@@ -36,9 +99,9 @@
                placeholder="Password"
                required>
 
-        <button type="submit" id="loginButton">Login</button>
-
-        <p id="loginMessage"></p>
+        <button type="submit" id="loginButton">
+            Login
+        </button>
 
     </form>
 
