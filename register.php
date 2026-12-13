@@ -1,6 +1,6 @@
 
 <?php
-include 'config.php';
+require_once 'config.php';
 
 $error = '';
 
@@ -10,13 +10,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $plainPassword = $_POST['password'] ?? '';
 
     if ($username === '' || $plainPassword === '') {
+
         $error = "Please fill in all fields.";
+
     } else {
 
-        $password = password_hash(
-            $plainPassword,
-            PASSWORD_DEFAULT
-        );
+        $password = password_hash($plainPassword, PASSWORD_DEFAULT);
 
         $stmt = $conn->prepare(
             "INSERT INTO users (username, password)
@@ -26,17 +25,22 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $stmt->bind_param("ss", $username, $password);
 
         if ($stmt->execute()) {
+
+            $stmt->close();
+
             header("Location: login.php");
             exit();
+
         } else {
+
             if ($stmt->errno == 1062) {
                 $error = "Username already exists.";
             } else {
                 $error = "Registration failed. Please try again.";
             }
-        }
 
-        $stmt->close();
+            $stmt->close();
+        }
     }
 }
 ?>
@@ -56,7 +60,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         <h2>Create Account</h2>
 
-        <?php if ($error): ?>
+        <?php if (!empty($error)): ?>
             <p class="error">
                 <?php echo htmlspecialchars($error); ?>
             </p>
