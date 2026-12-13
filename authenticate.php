@@ -5,7 +5,7 @@ include 'config.php';
 $conn = new mysqli(
     "mysql-319dba0d-dishawnsimeon8-083c.a.aivencloud.com",
     "avnadmin",
-    "AVNS_auyFe6HKhpvYdJR2ljl",
+    "AVNS_9BhMiluz_LvdTXTizLs",
     "defaultdb",
     15584
 );
