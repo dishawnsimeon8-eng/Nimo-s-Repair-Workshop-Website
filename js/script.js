@@ -1,4 +1,4 @@
-alert("Nimo's Repair Workshop JavaScript is working!");
+
 document.getElementById("year").textContent = new Date().getFullYear();
 document.getElementById("contactBtn").addEventListener("click", function() {
     alert("Thank you for choosing Nimo's Repair Workshop!");
