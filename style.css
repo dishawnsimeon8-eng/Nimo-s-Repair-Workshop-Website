@@ -598,4 +598,21 @@ body {
     cursor: not-allowed;
     transform: none;
 }
+#loginMessage {
+    margin-top: 12px;
+    font-size: 14px;
+}
 
+#loginForm button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#password + button {
+    padding: 9px;
+    background: #64748b;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}

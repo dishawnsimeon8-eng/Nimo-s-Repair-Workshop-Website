@@ -22,19 +22,23 @@
 
     <h2>Login</h2>
 
-    <form method="POST" action="">
+    <form id="loginForm" method="POST" action="login.php">
 
         <input type="text"
+               id="username"
                name="username"
                placeholder="Username"
                required>
 
         <input type="password"
+               id="password"
                name="password"
                placeholder="Password"
                required>
 
-        <button type="submit">Login</button>
+        <button type="submit" id="loginButton">Login</button>
+
+        <p id="loginMessage"></p>
 
     </form>
 
