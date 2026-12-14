@@ -1,20 +1,20 @@
+
 <?php
-if (headers_sent($file, $line)) {
-    die("Output started in $file on line $line");
-}
 session_start();
 
 require_once __DIR__ . '/config.php';
 
 $error = '';
 
-if ($_SERVER["REQUEST_METHOD"] === "POST")  {
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     $username = trim($_POST['username'] ?? '');
     $password = $_POST['password'] ?? '';
 
     if ($username === '' || $password === '') {
+
         $error = "Please enter your username and password.";
+
     } else {
 
         $stmt = $conn->prepare(
@@ -27,6 +27,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST")  {
         $result = $stmt->get_result();
 
         if ($result->num_rows === 1) {
+
             $user = $result->fetch_assoc();
 
             if (password_verify($password, $user['password'])) {
@@ -38,12 +39,14 @@ if ($_SERVER["REQUEST_METHOD"] === "POST")  {
 
                 $stmt->close();
 
+                // Redirect after successful login
                 header("Location: index.php");
                 exit();
 
             } else {
                 $error = "Incorrect username or password.";
             }
+
         } else {
             $error = "Incorrect username or password.";
         }
@@ -54,8 +57,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST")  {
 ?>
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - Nimo's Repair Workshop</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -80,7 +85,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST")  {
             <?php echo htmlspecialchars($error); ?>
         </p>
     <?php endif; ?>
-    <p id="loginMessage"></p>
+
     <form id="loginForm" method="POST" action="login.php">
 
         <input type="text"
@@ -102,7 +107,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST")  {
     </form>
 
     <p>Don't have an account?</p>
-
     <a href="signup.php">Sign Up</a>
 
 </div>
