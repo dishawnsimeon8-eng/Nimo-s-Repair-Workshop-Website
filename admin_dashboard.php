@@ -79,8 +79,8 @@ if (!$result) {
                             </p>
                             
                             <p><strong>Address:</strong>
-                                 <?php echo htmlspecialchars($appointment['address']); ?>
-                            </p>
+                                <?php echo htmlspecialchars($appointment['address'] ?? 'Not provided'); ?>
+                             </p>
 
                             <p><strong>Service:</strong>
                                 <?php echo htmlspecialchars($appointment['service']); ?>
