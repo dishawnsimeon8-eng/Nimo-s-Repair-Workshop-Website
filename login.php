@@ -1,7 +1,9 @@
-
 <?php
-session_start();
+if (headers_sent($file, $line)) {
+    die("Output started in: " . $file . " on line " . $line);
+}
 
+session_start();
 require_once __DIR__ . '/config.php';
 
 $error = '';
