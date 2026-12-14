@@ -1,8 +1,7 @@
 <?php
 if (headers_sent($file, $line)) {
-    die("Output was already sent from: " . $file . " on line " . $line);
+    die("Output started in $file on line $line");
 }
-
 session_start();
 
 require_once __DIR__ . '/config.php';
