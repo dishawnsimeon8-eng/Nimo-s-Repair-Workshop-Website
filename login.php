@@ -8,7 +8,8 @@ require_once __DIR__ . '/config.php';
 
 $error = '';
 
-if ($_SERVER["REQUEST_METHOD"] === "POST") {
+if ($_SERVER["REQUEST_METHOD"] === "POST") var_dump($_POST);
+exit(); {
 
     $username = trim($_POST['username'] ?? '');
     $password = $_POST['password'] ?? '';
@@ -80,7 +81,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             <?php echo htmlspecialchars($error); ?>
         </p>
     <?php endif; ?>
-
+    <p id="loginMessage"></p>
     <form id="loginForm" method="POST" action="login.php">
 
         <input type="text"

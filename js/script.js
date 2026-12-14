@@ -13,7 +13,6 @@ repairImage.addEventListener("mouseover", function() {
 repairImage.addEventListener("mouseout", function() {
     repairImage.style.transform = "scale(1)";
 });
-
 document.addEventListener("DOMContentLoaded", function () {
 
     const form = document.getElementById("loginForm");
@@ -22,16 +21,19 @@ document.addEventListener("DOMContentLoaded", function () {
     const button = document.getElementById("loginButton");
     const message = document.getElementById("loginMessage");
 
+    if (!form || !username || !password || !button) {
+        console.error("Login form elements are missing.");
+        return;
+    }
+
     // Show or hide password
     const toggle = document.createElement("button");
-
     toggle.type = "button";
     toggle.textContent = "Show Password";
 
     password.insertAdjacentElement("afterend", toggle);
 
     toggle.addEventListener("click", function () {
-
         if (password.type === "password") {
             password.type = "text";
             toggle.textContent = "Hide Password";
@@ -39,7 +41,6 @@ document.addEventListener("DOMContentLoaded", function () {
             password.type = "password";
             toggle.textContent = "Show Password";
         }
-
     });
 
     // Form validation
@@ -50,19 +51,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
             event.preventDefault();
 
-            message.textContent =
-                "Please enter your username and password.";
-
-            message.style.color = "red";
+            if (message) {
+                message.textContent =
+                    "Please enter your username and password.";
+                message.style.color = "red";
+            }
 
             return;
         }
 
         button.disabled = true;
         button.textContent = "Logging in...";
-
     });
 
 });
-
-
