@@ -77,6 +77,10 @@ if (!$result) {
                             <p><strong>Phone:</strong>
                                 <?php echo htmlspecialchars($appointment['phone']); ?>
                             </p>
+                            
+                            <p><strong>Address:</strong>
+                                  <?php echo htmlspecialchars($appointment['address']); ?>
+                               </p>
 
                             <p><strong>Service:</strong>
                                 <?php echo htmlspecialchars($appointment['service']); ?>

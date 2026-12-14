@@ -12,23 +12,25 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $name = $_POST['name'];
     $email = $_POST['email'];
     $phone = $_POST['phone'];
+    $address = trim($_POST['address'] ?? '');
     $service = $_POST['service'];
     $message = $_POST['message'];
 
-    $sql = "INSERT INTO appointments
-    (name, email, phone, service, message)
-    VALUES (?, ?, ?, ?, ?)";
+    $stmt = $conn->prepare(
+    "INSERT INTO appointments
+    (name, email, phone, address, service, message)
+    VALUES (?, ?, ?, ?, ?, ?)"
+);
 
-    $stmt = $conn->prepare($sql);
-
-    $stmt->bind_param(
-        "sssss",
-        $name,
-        $email,
-        $phone,
-        $service,
-        $message
-    );
+$stmt->bind_param(
+    "ssssss",
+    $name,
+    $email,
+    $phone,
+    $address,
+    $service,
+    $message
+);
 
     if ($stmt->execute()) {
         $success = "Appointment booked successfully!";
@@ -151,6 +153,13 @@ if (isset($success)) {
                            name="phone"
                            placeholder="Enter your phone number"
                            required>
+                    
+                   <label for="address">Home Address</label>
+                           <input type="text"
+                             id="address"
+                            name="address"
+                            placeholder="Enter your home or repair location"
+                            required>
 
                     <label for="service">Service Needed</label>
 
