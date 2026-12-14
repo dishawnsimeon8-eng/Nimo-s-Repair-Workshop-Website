@@ -1,41 +1,47 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Login - Nimo's Repair Workshop</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Nimo's Repair Workshop</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
     <nav id="topmenu">
         <ul>
             <li><a href="index.php">Home</a></li>
             <li><a href="about.php">About Us</a></li>
             <li><a href="services.php">Our Services</a></li>
             <li><a href="contact.php">Contact Us</a></li>
-            <li><a href="logout.php">Logout</a></li>
-
+            <li><a href="login.php">Login</a></li>
         </ul>
     </nav>
-<div class="signup-container">
 
-    <h2>Create Account</h2>
+    <div class="signup-container">
 
-    <form action="register.php" method="POST">
+        <h2>Create Account</h2>
 
-        <input type="text"
-               name="username"
-               placeholder="Choose Username"
-               required>
+        <form action="register.php" method="POST">
 
-        <input type="password"
-               name="password"
-               placeholder="Choose Password"
-               required>
+            <input type="text"
+                   name="username"
+                   placeholder="Choose Username"
+                   required>
 
-        <button type="submit">Sign Up</button>
+            <input type="password"
+                   name="password"
+                   placeholder="Choose Password"
+                   required>
 
-    </form>
+            <button type="submit">Sign Up</button>
 
-    <p>Already have an account?</p>
-    <a href="login.php">Login Here</a>
+        </form>
 
-</div>
+        <p>Already have an account?</p>
+        <a href="login.php">Login Here</a>
+
+    </div>
+
+</body>
+</html>
