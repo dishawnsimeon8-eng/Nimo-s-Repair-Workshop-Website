@@ -9,7 +9,7 @@ if (!isset($_SESSION['admin_id'])) {
 require_once __DIR__ . '/config.php';
 
 $result = $conn->query(
-    "SELECT name, email, phone, service, message
+    "SELECT name, email, phone, address, service, message
      FROM appointments"
 );
 
@@ -79,8 +79,8 @@ if (!$result) {
                             </p>
                             
                             <p><strong>Address:</strong>
-                                  <?php echo htmlspecialchars($appointment['address']); ?>
-                               </p>
+                                 <?php echo htmlspecialchars($appointment['address']); ?>
+                            </p>
 
                             <p><strong>Service:</strong>
                                 <?php echo htmlspecialchars($appointment['service']); ?>
