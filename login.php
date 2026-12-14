@@ -1,8 +1,11 @@
-
 <?php
+if (headers_sent($file, $line)) {
+    die("Output was already sent from: " . $file . " on line " . $line);
+}
+
 session_start();
 
-require_once 'config.php';
+require_once __DIR__ . '/config.php';
 
 $error = '';
 
@@ -12,15 +15,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $password = $_POST['password'] ?? '';
 
     if ($username === '' || $password === '') {
-
         $error = "Please enter your username and password.";
-
     } else {
 
         $stmt = $conn->prepare(
-            "SELECT id, username, password
-             FROM users
-             WHERE username = ?"
+            "SELECT user_id, username, password FROM users WHERE username = ?"
         );
 
         $stmt->bind_param("s", $username);
@@ -29,14 +28,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $result = $stmt->get_result();
 
         if ($result->num_rows === 1) {
-
             $user = $result->fetch_assoc();
 
             if (password_verify($password, $user['password'])) {
 
                 session_regenerate_id(true);
 
-                $_SESSION['user_id'] = $user['id'];
+                $_SESSION['user_id'] = $user['user_id'];
                 $_SESSION['username'] = $user['username'];
 
                 $stmt->close();
@@ -47,7 +45,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             } else {
                 $error = "Incorrect username or password.";
             }
-
         } else {
             $error = "Incorrect username or password.";
         }
