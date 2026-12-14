@@ -69,6 +69,31 @@ if (!$result) {
         <?php else: ?>
             <p>No appointments have been submitted yet.</p>
         <?php endif; ?>
+        <div class="dashboard">
+
+    <div class="sidebar">
+        <h2>Nimo's Repair Workshop</h2>
+        <a href="admin_dashboard.php" class="active">Dashboard</a>
+        <a href="admin_logout.php">Logout</a>
+    </div>
+
+    <div class="main-content">
+
+        <div class="topbar">
+            <h1>Admin Dashboard</h1>
+            <a href="admin_logout.php" class="logout-btn">Logout</a>
+        </div>
+
+        <div class="appointments">
+            <h2>Customer Appointments</h2>
+
+            <div class="table-wrapper">
+                <!-- Put your existing PHP appointments table here -->
+            </div>
+        </div>
+
+    </div>
+</div>
     </main>
 </body>
 </html>
