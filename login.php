@@ -1,15 +1,15 @@
 <?php
-if (headers_sent($file, $line)) {
-    die("Output started in $file on line $line");
-}
+ini_set('display_errors', '1');
+ini_set('display_startup_errors', '1');
+error_reporting(E_ALL);
+
 session_start();
 
 require_once __DIR__ . '/config.php';
 
 $error = '';
 
-if ($_SERVER["REQUEST_METHOD"] === "POST") var_dump($_POST);
-exit(); {
+if ($_SERVER["REQUEST_METHOD"] === "POST")  {
 
     $username = trim($_POST['username'] ?? '');
     $password = $_POST['password'] ?? '';
