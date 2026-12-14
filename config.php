@@ -1,4 +1,3 @@
-
 <?php
 define('DB_SERVER', 'mysql-319dba0d-dishawnsimeon8-083c.a.aivencloud.com');
 define('DB_USERNAME', 'avnadmin');
