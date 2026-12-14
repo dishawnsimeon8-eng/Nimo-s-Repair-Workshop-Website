@@ -181,3 +181,33 @@ tr:hover td {
         padding: 15px;
     }
 }
+.welcome {
+    margin-bottom: 20px;
+    color: #475569;
+    font-size: 16px;
+}
+
+.appointment-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.appointment-card {
+    background: #fff;
+    padding: 22px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+    overflow-wrap: anywhere;
+}
+
+.appointment-card h3 {
+    color: #1d4ed8;
+    margin-bottom: 15px;
+}
+
+.appointment-card p {
+    margin-bottom: 12px;
+    line-height: 1.5;
+}

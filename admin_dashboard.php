@@ -17,59 +17,18 @@ if (!$result) {
     die("Could not load appointments.");
 }
 ?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Dashboard</title>
+    <title>Admin Dashboard - Nimo's Repair Workshop</title>
     <link rel="stylesheet" href="admin.css">
 </head>
 <body>
-    <main>
-        <h1>Workshop Admin Dashboard</h1>
 
-        <p>
-            Welcome,
-            <?php echo htmlspecialchars($_SESSION['admin_username']); ?>
-        </p>
-
-        <p>Total appointments: <?php echo $result->num_rows; ?></p>
-
-        <a href="admin_logout.php">Logout</a>
-
-        <h2>Customer Appointments</h2>
-
-        <?php if ($result->num_rows > 0): ?>
-            <?php while ($appointment = $result->fetch_assoc()): ?>
-                <article>
-                    <h3>
-                        <?php echo htmlspecialchars($appointment['name']); ?>
-                    </h3>
-
-                    <p>Email:
-                        <?php echo htmlspecialchars($appointment['email']); ?>
-                    </p>
-
-                    <p>Phone:
-                        <?php echo htmlspecialchars($appointment['phone']); ?>
-                    </p>
-
-                    <p>Service:
-                        <?php echo htmlspecialchars($appointment['service']); ?>
-                    </p>
-
-                    <p>Problem:
-                        <?php echo nl2br(htmlspecialchars($appointment['message'])); ?>
-                    </p>
-
-                    <hr>
-                </article>
-            <?php endwhile; ?>
-        <?php else: ?>
-            <p>No appointments have been submitted yet.</p>
-        <?php endif; ?>
-        <div class="dashboard">
+<div class="dashboard">
 
     <div class="sidebar">
         <h2>Nimo's Repair Workshop</h2>
@@ -84,16 +43,65 @@ if (!$result) {
             <a href="admin_logout.php" class="logout-btn">Logout</a>
         </div>
 
+        <p class="welcome">
+            Welcome,
+            <?php echo htmlspecialchars($_SESSION['admin_username']); ?>!
+        </p>
+
+        <div class="cards">
+            <div class="card">
+                <h3>Total Appointments</h3>
+                <p><?php echo $result->num_rows; ?></p>
+            </div>
+        </div>
+
         <div class="appointments">
             <h2>Customer Appointments</h2>
 
-            <div class="table-wrapper">
-                <!-- Put your existing PHP appointments table here -->
-            </div>
+            <?php if ($result->num_rows > 0): ?>
+
+                <div class="appointment-list">
+
+                    <?php while ($appointment = $result->fetch_assoc()): ?>
+
+                        <article class="appointment-card">
+
+                            <h3>
+                                <?php echo htmlspecialchars($appointment['name']); ?>
+                            </h3>
+
+                            <p><strong>Email:</strong>
+                                <?php echo htmlspecialchars($appointment['email']); ?>
+                            </p>
+
+                            <p><strong>Phone:</strong>
+                                <?php echo htmlspecialchars($appointment['phone']); ?>
+                            </p>
+
+                            <p><strong>Service:</strong>
+                                <?php echo htmlspecialchars($appointment['service']); ?>
+                            </p>
+
+                            <p><strong>Problem:</strong><br>
+                                <?php echo nl2br(htmlspecialchars($appointment['message'])); ?>
+                            </p>
+
+                        </article>
+
+                    <?php endwhile; ?>
+
+                </div>
+
+            <?php else: ?>
+
+                <p>No appointments have been submitted yet.</p>
+
+            <?php endif; ?>
+
         </div>
 
     </div>
 </div>
-    </main>
+
 </body>
 </html>
