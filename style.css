@@ -609,4 +609,14 @@ body {
         font-size: 24px;
     }
 }
-
+/* REGISTRATION ERROR MESSAGE */
+.error {
+    background: #fee2e2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+    padding: 12px;
+    border-radius: 7px;
+    margin-bottom: 18px;
+    font-size: 14px;
+    text-align: center;
+}
