@@ -128,7 +128,7 @@ if (!isset($_SESSION['user_id'])) {
                 with your repair needs.
             </p>
 
-            <a href="contact.html" class="button">
+            <a href="contact.php" class="button">
                 Contact Me Today
             </a>
 
